@@ -59,7 +59,7 @@
         value.setAttribute('stroke-dashoffset', (ARC_LEN * (1 - frac)).toFixed(2));
         const needle = document.getElementById('gaugeNeedle');
         const rot = -120 + 240 * frac;
-        needle.setAttribute('transform', `rotate(${rot.toFixed(2)} ${CENTER.x} ${CENTER.y})`);
+        needle.style.transform = `rotate(${rot.toFixed(2)}deg)`;
     }
 
     let chart = null;
