@@ -74,8 +74,13 @@ function storage_append(float $watts): array
     ];
 
     $tmp = $path . '.tmp';
-    file_put_contents($tmp, json_encode($state, JSON_UNESCAPED_SLASHES));
-    rename($tmp, $path);
+    if (file_put_contents($tmp, json_encode($state, JSON_UNESCAPED_SLASHES)) === false) {
+        throw new RuntimeException('Cannot write storage tmp file');
+    }
+    if (!rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('Cannot rename storage tmp file');
+    }
 
     flock($fp, LOCK_UN);
     fclose($fp);
